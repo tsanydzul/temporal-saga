@@ -10,10 +10,12 @@ import (
 type Status string
 
 const (
-	StatusActive             Status = "ACTIVE"
-	StatusCompensating       Status = "COMPENSATING"
-	StatusCompensated        Status = "COMPENSATED"
-	StatusCompensationFailed Status = "COMPENSATION_FAILED"
+	StatusActive               Status = "ACTIVE"
+	StatusCommitted            Status = "COMMITTED"
+	StatusCompensating         Status = "COMPENSATING"
+	StatusAwaitingIntervention Status = "AWAITING_INTERVENTION"
+	StatusCompensated          Status = "COMPENSATED"
+	StatusCompensationFailed   Status = "COMPENSATION_FAILED"
 )
 
 // StepStatus represents the state of an individual registered compensation step.
@@ -21,6 +23,7 @@ type StepStatus string
 
 const (
 	StepPending      StepStatus = "PENDING"
+	StepCommitted    StepStatus = "COMMITTED"
 	StepCompensating StepStatus = "COMPENSATING"
 	StepCompensated  StepStatus = "COMPENSATED"
 	StepFailed       StepStatus = "FAILED"
@@ -42,8 +45,10 @@ type Snapshot struct {
 	Status           Status       `json:"status"`
 	TotalSteps       int          `json:"total_steps"`
 	PendingSteps     int          `json:"pending_steps"`
+	CommittedSteps   int          `json:"committed_steps"`
 	CompensatedSteps int          `json:"compensated_steps"`
 	FailedSteps      int          `json:"failed_steps"`
+	SkippedSteps     int          `json:"skipped_steps"`
 	Steps            []StepRecord `json:"steps"`
 	Checkpoints      []string     `json:"checkpoints,omitempty"`
 }
@@ -77,10 +82,14 @@ func (s *Saga) Snapshot() Snapshot {
 		switch st.status {
 		case StepPending, StepCompensating:
 			snap.PendingSteps++
+		case StepCommitted:
+			snap.CommittedSteps++
 		case StepCompensated:
 			snap.CompensatedSteps++
 		case StepFailed:
 			snap.FailedSteps++
+		case StepSkipped:
+			snap.SkippedSteps++
 		}
 	}
 

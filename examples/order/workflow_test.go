@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.temporal.io/sdk/testsuite"
 
-	"github.com/tsanydzul/temporal-saga/saga"
 	"github.com/tsanydzul/temporal-saga/examples/order"
+	"github.com/tsanydzul/temporal-saga/saga"
 )
 
 func TestOrderWorkflow_CompensatesWhenShippingFails(t *testing.T) {

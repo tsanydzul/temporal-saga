@@ -10,7 +10,9 @@
 *.out
 coverage.*
 
-# IDE / OS
+# IDE / OS / Local
 .DS_Store
 .idea/
 .vscode/
+.env
+*.log

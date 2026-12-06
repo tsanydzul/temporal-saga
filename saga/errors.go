@@ -6,9 +6,20 @@ import (
 	"strings"
 )
 
-// ErrCheckpointNotFound is returned when CompensateTo is called with a
-// checkpoint name that was never registered.
-var ErrCheckpointNotFound = errors.New("saga: checkpoint not found")
+var (
+	// ErrCheckpointNotFound is returned when CompensateTo is called with a
+	// checkpoint name that was never registered.
+	ErrCheckpointNotFound = errors.New("saga: checkpoint not found")
+
+	// ErrNonSerializableStep is returned by Export when one or more pending
+	// compensation steps were registered using a closure or function pointer
+	// instead of a named Temporal activity or child workflow.
+	ErrNonSerializableStep = errors.New("saga: step is not serializable for export")
+
+	// ErrCompensationTimeout is returned when compensation exceeds the duration
+	// configured via WithCompensationTimeout.
+	ErrCompensationTimeout = errors.New("saga: compensation timed out")
+)
 
 // StepError represents a failure encountered while executing a single
 // compensation step.
