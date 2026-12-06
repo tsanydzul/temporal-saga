@@ -1,0 +1,164 @@
+{
+  "events": [
+    {
+      "eventId": 1,
+      "eventTime": "2026-01-01T00:00:00Z",
+      "eventType": "WorkflowExecutionStarted",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": { "name": "ReplayParallelSagaWorkflow" },
+        "taskQueue": { "name": "saga-replay-queue" },
+        "workflowRunTimeout": "60s",
+        "workflowTaskTimeout": "10s"
+      }
+    },
+    {
+      "eventId": 2,
+      "eventTime": "2026-01-01T00:00:00Z",
+      "eventType": "WorkflowTaskScheduled",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": { "name": "saga-replay-queue" },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": 3,
+      "eventTime": "2026-01-01T00:00:00Z",
+      "eventType": "WorkflowTaskStarted",
+      "workflowTaskStartedEventAttributes": { "scheduledEventId": 2 }
+    },
+    {
+      "eventId": 4,
+      "eventTime": "2026-01-01T00:00:00Z",
+      "eventType": "WorkflowTaskCompleted",
+      "workflowTaskCompletedEventAttributes": { "scheduledEventId": 2, "startedEventId": 3 }
+    },
+    {
+      "eventId": 5,
+      "eventTime": "2026-01-01T00:00:01Z",
+      "eventType": "ActivityTaskScheduled",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "5",
+        "activityType": { "name": "CancelLoyalty" },
+        "taskQueue": { "name": "saga-replay-queue" },
+        "startToCloseTimeout": "10s",
+        "workflowTaskCompletedEventId": 4
+      }
+    },
+    {
+      "eventId": 6,
+      "eventTime": "2026-01-01T00:00:01Z",
+      "eventType": "ActivityTaskScheduled",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "6",
+        "activityType": { "name": "RefundPayment" },
+        "taskQueue": { "name": "saga-replay-queue" },
+        "startToCloseTimeout": "10s",
+        "workflowTaskCompletedEventId": 4
+      }
+    },
+    {
+      "eventId": 7,
+      "eventTime": "2026-01-01T00:00:01Z",
+      "eventType": "ActivityTaskStarted",
+      "activityTaskStartedEventAttributes": { "scheduledEventId": 6, "attempt": 1 }
+    },
+    {
+      "eventId": 8,
+      "eventTime": "2026-01-01T00:00:01Z",
+      "eventType": "ActivityTaskCompleted",
+      "activityTaskCompletedEventAttributes": { "scheduledEventId": 6, "startedEventId": 7 }
+    },
+    {
+      "eventId": 9,
+      "eventTime": "2026-01-01T00:00:01Z",
+      "eventType": "WorkflowTaskScheduled",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": { "name": "saga-replay-queue" },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": 10,
+      "eventTime": "2026-01-01T00:00:01Z",
+      "eventType": "WorkflowTaskStarted",
+      "workflowTaskStartedEventAttributes": { "scheduledEventId": 9 }
+    },
+    {
+      "eventId": 11,
+      "eventTime": "2026-01-01T00:00:01Z",
+      "eventType": "WorkflowTaskCompleted",
+      "workflowTaskCompletedEventAttributes": { "scheduledEventId": 9, "startedEventId": 10 }
+    },
+    {
+      "eventId": 12,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "ActivityTaskScheduled",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "12",
+        "activityType": { "name": "ReleaseInventory" },
+        "taskQueue": { "name": "saga-replay-queue" },
+        "startToCloseTimeout": "10s",
+        "workflowTaskCompletedEventId": 11
+      }
+    },
+    {
+      "eventId": 13,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "ActivityTaskStarted",
+      "activityTaskStartedEventAttributes": { "scheduledEventId": 5, "attempt": 1 }
+    },
+    {
+      "eventId": 14,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "ActivityTaskCompleted",
+      "activityTaskCompletedEventAttributes": { "scheduledEventId": 5, "startedEventId": 13 }
+    },
+    {
+      "eventId": 15,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "ActivityTaskStarted",
+      "activityTaskStartedEventAttributes": { "scheduledEventId": 12, "attempt": 1 }
+    },
+    {
+      "eventId": 16,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "ActivityTaskCompleted",
+      "activityTaskCompletedEventAttributes": { "scheduledEventId": 12, "startedEventId": 15 }
+    },
+    {
+      "eventId": 17,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "WorkflowTaskScheduled",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": { "name": "saga-replay-queue" },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": 18,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "WorkflowTaskStarted",
+      "workflowTaskStartedEventAttributes": { "scheduledEventId": 17 }
+    },
+    {
+      "eventId": 19,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "WorkflowTaskCompleted",
+      "workflowTaskCompletedEventAttributes": { "scheduledEventId": 17, "startedEventId": 18 }
+    },
+    {
+      "eventId": 20,
+      "eventTime": "2026-01-01T00:00:02Z",
+      "eventType": "WorkflowExecutionFailed",
+      "workflowExecutionFailedEventAttributes": {
+        "workflowTaskCompletedEventId": 19,
+        "failure": {
+          "message": "trigger parallel rollback"
+        }
+      }
+    }
+  ]
+}

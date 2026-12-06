@@ -274,7 +274,9 @@ if errors.As(err, &compErr) {
 │   ├── intervention.go   # Durable Signal-based Human-in-the-Loop recovery
 │   ├── state.go          # ContinueAsNew Export/Restore serialization & metrics helper
 │   ├── saga.go           # Core Saga engine (sequential, parallel, timeout, commit)
-│   └── saga_test.go      # WorkflowTestSuite unit tests
+│   ├── saga_test.go      # WorkflowTestSuite unit tests
+│   ├── replay_test.go    # WorkflowReplayer determinism tests against JSON histories
+│   └── testdata/         # Recorded Temporal workflow event histories for replay CI
 └── examples/
     ├── order/            # E-commerce checkout Saga example
     └── longlived/        # Multi-run ContinueAsNew + Pivot + Intervention example
